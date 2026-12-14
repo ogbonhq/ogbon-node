@@ -1,0 +1,38 @@
+{
+  "name": "@ogbon/node",
+  "version": "1.0.0",
+  "description": "Ogbon's server SDK for Node.js: check Agent protection tokens, report challenge outcomes and verify webhooks.",
+  "license": "MIT",
+  "homepage": "https://docs.ogbon.com/sdks/node",
+  "repository": { "type": "git", "url": "git+https://github.com/ogbonhq/ogbon-node.git" },
+  "bugs": "https://github.com/ogbonhq/ogbon-node/issues",
+  "keywords": ["ogbon", "bot protection", "ai agents", "fraud", "security", "express"],
+  "type": "module",
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "express": "^5.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "publishConfig": { "access": "public" }
+}
