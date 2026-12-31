@@ -1,6 +1,6 @@
 {
   "name": "@ogbon/node",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ogbon's server SDK for Node.js: check Agent protection tokens, report challenge outcomes and verify webhooks.",
   "license": "MIT",
   "homepage": "https://docs.ogbon.com/sdks/node",
