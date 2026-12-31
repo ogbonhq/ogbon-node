@@ -78,8 +78,14 @@ export interface VerdictParams {
   userAgent?: string;
   /** The details being approved, such as `{ amount, to }`. Ogbon checks them against the passkey proof. */
   params?: unknown;
-  /** A card's BIN or your own card fingerprint. Ogbon hashes it and uses it to spot card testing. */
+  /** A fingerprint that is unique to one card, such as your payment provider's. Never the card number. */
   cardHash?: string;
+  /**
+   * What says who this request is about, such as `{ phone: "+234 801 000 0001" }` or `{ student_number: "ST-113" }`. Up to
+   * five, with names you choose. Ogbon uses them to link the devices behind one attack. The SDK scrambles each value
+   * with your secret key before sending it, so Ogbon can match values but never sees them.
+   */
+  links?: Record<string, string | number | null | undefined>;
 }
 
 export interface CheckParams extends VerdictParams {

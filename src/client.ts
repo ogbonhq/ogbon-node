@@ -8,6 +8,7 @@ import {
   OgbonRateLimitError,
   OgbonTimeoutError,
 } from "./errors";
+import { scrambleLinks } from "./links";
 import type {
   CheckParams,
   EventParams,
@@ -19,7 +20,7 @@ import type {
 } from "./types";
 import { verifyWebhook, type VerifyOptions } from "./webhooks";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 export const DEFAULT_BASE_URL = "https://api.ogbon.com/v1";
 export const DEFAULT_TIMEOUT_MS = 2000;
 /** The header the browser and mobile SDKs' token travels in. */
@@ -133,6 +134,7 @@ export class Ogbon {
       user_agent: params.userAgent,
       params: params.params,
       card_hash: params.cardHash,
+      links: await scrambleLinks(params.links, this.secretKey),
     });
     return toVerdict(await this.request("POST", "/protect/verdicts", body));
   }
